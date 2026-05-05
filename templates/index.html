@@ -1,0 +1,429 @@
+{% extends "base.html" %}
+
+{% block title %}AI Infrastructure Digest — дайджест для IT-менеджеров{% endblock %}
+
+{% block body %}
+  <header class="site-header" id="site-header">
+    <div class="container header-inner">
+      <a href="{{ url_for('index') }}" class="logo">
+        <span class="logo-mark" aria-hidden="true"></span>
+        <span class="logo-text">AI Infrastructure Digest</span>
+      </a>
+      <nav class="nav" aria-label="Основная навигация">
+        <a href="#values" class="nav-link" data-nav-anchor="#values">Ценность</a>
+        <a href="#materials" class="nav-link" data-nav-anchor="#materials">Материалы</a>
+        <a href="#audience" class="nav-link" data-nav-anchor="#audience">Аудитория</a>
+        <a href="#subscribe" class="nav-link nav-link--cta" data-nav-anchor="#subscribe">Подписка</a>
+      </nav>
+      <button type="button" class="nav-toggle" aria-expanded="false" aria-controls="mobile-nav" aria-label="Открыть меню">
+        <span class="nav-toggle-bar"></span>
+        <span class="nav-toggle-bar"></span>
+      </button>
+    </div>
+    <div id="mobile-nav" class="mobile-nav" hidden>
+      <a href="#values" class="mobile-nav-link">Ценность</a>
+      <a href="#materials" class="mobile-nav-link">Материалы</a>
+      <a href="#audience" class="mobile-nav-link">Аудитория</a>
+      <a href="#subscribe" class="mobile-nav-link mobile-nav-link--accent">Подписка</a>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero section" id="top">
+      <div class="container hero-layout">
+        <div class="hero-copy">
+          <p class="eyebrow">Еженедельный разбор для лидеров инфраструктуры и проектов</p>
+          <h1 class="hero-title">
+            <span class="hero-title-main">AI в инфраструктуре,<br>FinOps и DevOps</span>
+            <span class="hero-title-sub">Без шума ленты — только то, что помогает решениям на неделю.</span>
+          </h1>
+          <p class="hero-lead">
+            Короткие, приземлённые материалы: где ИИ уже экономит время команды, где нужен контроль человека, а где достаточно отложить до следующего квартала.
+          </p>
+          <div class="hero-cta">
+            <a href="#materials" class="btn btn--primary btn--xl btn--glow js-scroll-to-materials">Смотреть материалы</a>
+            <a href="#subscribe" class="btn btn--ghost btn--lg js-scroll-subscribe">Подписаться на дайджест</a>
+          </div>
+          <ul class="hero-trust" aria-label="В составе дайджеста">
+            <li class="hero-trust-item">
+              <span class="hero-trust-kicker">Подборка</span>
+              <span class="hero-trust-value">10 материалов</span>
+            </li>
+            <li class="hero-trust-item">
+              <span class="hero-trust-kicker">Структура</span>
+              <span class="hero-trust-value">5 категорий</span>
+            </li>
+            <li class="hero-trust-item">
+              <span class="hero-trust-kicker">Для кого</span>
+              <span class="hero-trust-value">IT-менеджеры и инфраструктура</span>
+            </li>
+          </ul>
+        </div>
+
+        <div class="hero-panel-wrap">
+          <div class="hero-panel">
+            <div class="hero-panel-glow" aria-hidden="true"></div>
+            <div class="hero-panel-inner">
+              <header class="hero-panel-head">
+                <div class="hero-panel-brand">
+                  <span class="hero-panel-logo" aria-hidden="true"></span>
+                  <div>
+                    <p class="hero-panel-name">AI Infrastructure Digest</p>
+                    <p class="hero-panel-issue">Выпуск · неделя в обзоре</p>
+                  </div>
+                </div>
+                <span class="hero-panel-badge">Draft preview</span>
+              </header>
+              <div class="hero-panel-body">
+                <div class="hero-panel-row">
+                  <span class="hero-chip hero-chip--finops">FinOps</span>
+                  <span class="hero-panel-line">Аномалии в биллинге → короткий список гипотез для владельца сервиса</span>
+                </div>
+                <div class="hero-panel-row">
+                  <span class="hero-chip hero-chip--devops">DevOps</span>
+                  <span class="hero-panel-line">Черновик постмортема из таймлайна алертов и связанных деплоев</span>
+                </div>
+                <div class="hero-panel-row">
+                  <span class="hero-chip hero-chip--pm">PM</span>
+                  <span class="hero-panel-line">Weekly status: риски и блокеры с опорой на тикеты, без «воды»</span>
+                </div>
+              </div>
+              <footer class="hero-panel-foot">
+                <div class="hero-panel-meta">
+                  <span class="hero-panel-dot" aria-hidden="true"></span>
+                  Обновление по понедельникам · читать за одну чашку кофе
+                </div>
+                <div class="hero-panel-bar" aria-hidden="true">
+                  <span class="hero-panel-progress"></span>
+                </div>
+              </footer>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    {# AI Digest Navigator — интерактивный маршрут обучения (логика на клиенте) #}
+    <section class="section section--navigator" id="navigator" aria-labelledby="navigator-title">
+      <div class="container">
+        <div id="navigator-last-route" class="navigator-last-route" hidden>
+          <div class="navigator-last-route-inner glass">
+            <span class="navigator-last-route-icon" aria-hidden="true"></span>
+            <div class="navigator-last-route-copy">
+              <p class="navigator-last-route-label">Ваш последний маршрут</p>
+              <p class="navigator-last-route-title" id="navigator-last-route-title"></p>
+            </div>
+            <button type="button" class="btn btn--ghost btn--sm js-navigator-show-last">Показать план</button>
+          </div>
+        </div>
+
+        <header class="section-head section-head--center navigator-head">
+          <p class="section-kicker">AI Digest Navigator</p>
+          <h2 class="section-title" id="navigator-title">Соберите свой AI-маршрут за 60 секунд</h2>
+          <p class="section-desc">Ответьте на несколько вопросов — и получите персональную подборку материалов для вашей роли и задач.</p>
+        </header>
+
+        <div class="navigator-shell">
+          <div class="navigator-glow" aria-hidden="true"></div>
+          <div class="navigator-panel glass">
+            <div class="navigator-panel-border" aria-hidden="true"></div>
+            <div class="navigator-panel-inner">
+              <div class="navigator-toolbar">
+                <ol class="navigator-steps" aria-label="Шаги анкеты">
+                  <li class="navigator-step"><span class="navigator-step-num">1</span> Роль</li>
+                  <li class="navigator-step"><span class="navigator-step-num">2</span> Фокус</li>
+                  <li class="navigator-step"><span class="navigator-step-num">3</span> Уровень</li>
+                  <li class="navigator-step"><span class="navigator-step-num">4</span> Время</li>
+                  <li class="navigator-step"><span class="navigator-step-num">5</span> Проблема</li>
+                </ol>
+                <p class="navigator-badge-ai"><span class="navigator-badge-dot" aria-hidden="true"></span> Без регистрации · только ваш браузер</p>
+              </div>
+
+              <form class="navigator-form" id="navigator-form" novalidate>
+                <fieldset class="navigator-q">
+                  <legend class="navigator-q-title">1. Ваша роль</legend>
+                  <div class="navigator-options" data-question="role">
+                    <button type="button" class="navigator-pill" data-value="pm">IT project manager</button>
+                    <button type="button" class="navigator-pill" data-value="infra">Infrastructure manager</button>
+                    <button type="button" class="navigator-pill" data-value="devops">DevOps beginner</button>
+                    <button type="button" class="navigator-pill" data-value="finops">FinOps beginner</button>
+                    <button type="button" class="navigator-pill" data-value="lead">Team lead</button>
+                  </div>
+                </fieldset>
+
+                <fieldset class="navigator-q">
+                  <legend class="navigator-q-title">2. Главный фокус</legend>
+                  <div class="navigator-options" data-question="focus">
+                    <button type="button" class="navigator-pill" data-value="cost">Снизить инфраструктурные затраты</button>
+                    <button type="button" class="navigator-pill" data-value="reporting">Автоматизировать отчётность</button>
+                    <button type="button" class="navigator-pill" data-value="incidents">Лучше разбирать инциденты</button>
+                    <button type="button" class="navigator-pill" data-value="ai_tools">Понять AI-инструменты для инфраструктуры</button>
+                    <button type="button" class="navigator-pill" data-value="business">Подготовить AI-инициативу для бизнеса</button>
+                  </div>
+                </fieldset>
+
+                <fieldset class="navigator-q">
+                  <legend class="navigator-q-title">3. Ваш уровень</legend>
+                  <div class="navigator-options navigator-options--compact" data-question="level">
+                    <button type="button" class="navigator-pill" data-value="beginner">Beginner</button>
+                    <button type="button" class="navigator-pill" data-value="intermediate">Intermediate</button>
+                  </div>
+                </fieldset>
+
+                <fieldset class="navigator-q">
+                  <legend class="navigator-q-title">4. Сколько времени есть в неделю</legend>
+                  <div class="navigator-options navigator-options--compact" data-question="time">
+                    <button type="button" class="navigator-pill" data-value="10m">10 минут</button>
+                    <button type="button" class="navigator-pill" data-value="30m">30 минут</button>
+                    <button type="button" class="navigator-pill" data-value="60m">1 час</button>
+                  </div>
+                </fieldset>
+
+                <fieldset class="navigator-q">
+                  <legend class="navigator-q-title">5. Самая актуальная проблема</legend>
+                  <div class="navigator-options" data-question="problem">
+                    <button type="button" class="navigator-pill" data-value="manual">Слишком много ручной работы</button>
+                    <button type="button" class="navigator-pill" data-value="cloud_budget">Неясно, где экономить cloud-бюджет</button>
+                    <button type="button" class="navigator-pill" data-value="explain_ai">Сложно объяснять AI бизнесу</button>
+                    <button type="button" class="navigator-pill" data-value="no_plan">Нет понятного плана обучения</button>
+                    <button type="button" class="navigator-pill" data-value="tools">Много разрозненных инструментов</button>
+                  </div>
+                </fieldset>
+
+                <div class="navigator-actions">
+                  <button type="submit" class="btn btn--primary btn--lg btn--glow" id="navigator-submit" disabled>Собрать маршрут</button>
+                  <p class="navigator-hint" id="navigator-hint">Выберите ответы во всех блоках — кнопка станет активной.</p>
+                </div>
+              </form>
+
+              <div class="navigator-result" id="navigator-result" hidden>
+                <div class="navigator-result-glow" aria-hidden="true"></div>
+                <div class="navigator-result-inner">
+                  <header class="navigator-result-head">
+                    <p class="navigator-result-kicker">Персональный план сформирован</p>
+                    <div class="navigator-result-badges">
+                      <span class="navigator-chip navigator-chip--profile" id="navigator-result-profile-chip">Профиль</span>
+                      <span class="navigator-chip" id="navigator-result-level-chip"></span>
+                    </div>
+                    <h3 class="navigator-result-title" id="navigator-result-title"></h3>
+                    <p class="navigator-result-desc" id="navigator-result-desc"></p>
+                  </header>
+
+                  <div class="navigator-result-grid">
+                    <div class="navigator-result-block">
+                      <h4 class="navigator-result-block-title">Рекомендованные материалы</h4>
+                      <ul class="navigator-material-list" id="navigator-material-list"></ul>
+                      <div class="navigator-result-btns">
+                        <a href="#" class="btn btn--primary" id="navigator-open-first">Открыть первый материал</a>
+                        <button type="button" class="btn btn--secondary" id="navigator-show-materials">Показать все рекомендации</button>
+                      </div>
+                    </div>
+                    <div class="navigator-result-block">
+                      <h4 class="navigator-result-block-title">План на 3 недели</h4>
+                      <ol class="navigator-week-list" id="navigator-week-list"></ol>
+                      <p class="navigator-takeaway" id="navigator-takeaway"></p>
+                    </div>
+                  </div>
+
+                  <footer class="navigator-result-foot">
+                    <div class="navigator-result-actions">
+                      <button type="button" class="btn btn--ghost btn--sm" id="navigator-copy-plan">Скопировать план</button>
+                      <span class="navigator-copy-toast" id="navigator-copy-toast" role="status" aria-live="polite" hidden>План скопирован</span>
+                      <button type="button" class="btn btn--ghost btn--sm" id="navigator-reset">Пройти заново</button>
+                    </div>
+                    <a href="#subscribe" class="navigator-subscribe-cta js-scroll-subscribe">
+                      <span class="navigator-subscribe-cta-title">Получать персональный AI-дайджест каждую неделю</span>
+                      <span class="navigator-subscribe-cta-sub">Подписаться на рассылку — один клик ниже по странице</span>
+                    </a>
+                  </footer>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section--values" id="values">
+      <div class="container">
+        <header class="section-head section-head--center">
+          <p class="section-kicker">Зачем это читать</p>
+          <h2 class="section-title">Почему это полезно</h2>
+          <p class="section-desc">Опоры для календаря решений: что пилотировать, что стандартизировать, где держать человека в контуре.</p>
+        </header>
+        <div class="value-grid">
+          <article class="value-card">
+            <div class="value-card-icon value-card-icon--infra" aria-hidden="true"></div>
+            <h3 class="value-title">Инфраструктура</h3>
+            <p class="value-text">Наблюдаемость и инциденты — с акцентом на процессы, а не на хайп вокруг моделей.</p>
+          </article>
+          <article class="value-card">
+            <div class="value-card-icon value-card-icon--finops" aria-hidden="true"></div>
+            <h3 class="value-title">FinOps</h3>
+            <p class="value-text">Потери в облаке и политика тегов — чтобы рекомендации превращались в тикеты.</p>
+          </article>
+          <article class="value-card">
+            <div class="value-card-icon value-card-icon--auto" aria-hidden="true"></div>
+            <h3 class="value-title">Автоматизация</h3>
+            <p class="value-text">Отчёты и черновики документов — меньше формата, больше смысла для команды.</p>
+          </article>
+          <article class="value-card">
+            <div class="value-card-icon value-card-icon--pm" aria-hidden="true"></div>
+            <h3 class="value-title">Управление проектами</h3>
+            <p class="value-text">Риски, статусы и коммуникации — в шаблонах, которые можно отдать тимлиду.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section--materials" id="materials">
+      <div class="container">
+        <header class="section-head section-head--split">
+          <div class="section-head-main">
+            <p class="section-kicker">Каталог</p>
+            <h2 class="section-title">Материалы дайджеста</h2>
+            <p class="section-desc">Откройте тему — заберите тезисы в заметки или отправьте ссылку команде.</p>
+          </div>
+          <div class="filter-chips" role="toolbar" aria-label="Фильтр по категории">
+            <button type="button" class="filter-chip is-active" data-filter="all" aria-pressed="true">Все</button>
+            <button type="button" class="filter-chip" data-filter="Инфраструктура" aria-pressed="false">Инфраструктура</button>
+            <button type="button" class="filter-chip" data-filter="FinOps" aria-pressed="false">FinOps</button>
+            <button type="button" class="filter-chip" data-filter="DevOps" aria-pressed="false">DevOps</button>
+            <button type="button" class="filter-chip" data-filter="Управление проектами" aria-pressed="false">Проекты</button>
+            <button type="button" class="filter-chip" data-filter="Безопасность и риски" aria-pressed="false">Риски</button>
+          </div>
+        </header>
+
+        {% set featured = materials[0] %}
+        {% set rest_materials = materials[1:] %}
+
+        <article class="material-featured glass js-material-card" data-category="{{ featured.category }}" data-material-slug="{{ featured.slug }}" data-material-level="{{ featured.level|lower }}">
+          <div class="material-featured-glow" aria-hidden="true"></div>
+          <div class="material-featured-main">
+            <div class="material-featured-top">
+              <span class="material-label material-label--featured">Свежий выпуск</span>
+              <div class="material-featured-badges">
+                <span class="material-cat">{{ featured.category }}</span>
+                <span class="material-level material-level--{{ featured.level|lower }}">{{ featured.level }}</span>
+              </div>
+            </div>
+            <h3 class="material-featured-title">{{ featured.title }}</h3>
+            <p class="material-featured-desc">{{ featured.description }}</p>
+            <div class="material-meta-row">
+              <span class="material-meta-item material-meta-item--time">{{ featured.reading_time }}</span>
+              <span class="material-meta-dot" aria-hidden="true">·</span>
+              <span class="material-meta-item">Ориентир для недели</span>
+            </div>
+            <a href="{{ url_for('material', slug=featured.slug) }}" class="btn btn--primary material-featured-btn">Читать материал</a>
+          </div>
+          <aside class="material-featured-aside" aria-hidden="true">
+            <div class="material-featured-aside-inner">
+              <p class="material-featured-aside-label">В этом выпуске</p>
+              <ul class="material-featured-list">
+                <li>роли и контуры автоматизации</li>
+                <li>где AI усиливает, а не заменяет</li>
+                <li>чек-лист для пилота без хаоса</li>
+              </ul>
+            </div>
+          </aside>
+        </article>
+
+        <div class="material-grid" id="material-grid">
+          {% for m in rest_materials %}
+            <article class="material-card glass js-material-card" data-category="{{ m.category }}" data-material-slug="{{ m.slug }}" data-material-level="{{ m.level|lower }}">
+              <div class="material-card-top">
+                <span class="material-cat">{{ m.category }}</span>
+                <span class="material-level material-level--{{ m.level|lower }}">{{ m.level }}</span>
+              </div>
+              <h3 class="material-title">{{ m.title }}</h3>
+              <p class="material-desc">{{ m.description }}</p>
+              <div class="material-meta-row">
+                <span class="material-meta-item material-meta-item--time">{{ m.reading_time }}</span>
+                <span class="material-meta-dot" aria-hidden="true">·</span>
+                <span class="material-meta-item">Карточка дайджеста</span>
+              </div>
+              <a href="{{ url_for('material', slug=m.slug) }}" class="btn btn--secondary material-btn">Открыть</a>
+            </article>
+          {% endfor %}
+        </div>
+      </div>
+    </section>
+
+    <section class="section section--audience" id="audience">
+      <div class="container">
+        <header class="section-head section-head--center">
+          <p class="section-kicker">Аудитория</p>
+          <h2 class="section-title">Для кого этот дайджест</h2>
+          <p class="section-desc">Если вы соединяете технику, бюджет и людей — контент заточен под ваш контекст.</p>
+        </header>
+        <ul class="audience-grid">
+          <li class="audience-chip">IT project managers</li>
+          <li class="audience-chip">Infrastructure managers</li>
+          <li class="audience-chip">DevOps beginners</li>
+          <li class="audience-chip">FinOps beginners</li>
+          <li class="audience-chip">Team leads</li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="section section--subscribe" id="subscribe">
+      <div class="container">
+        <div class="subscribe-shell">
+          <div class="subscribe-glow" aria-hidden="true"></div>
+          <div class="subscribe-card">
+            <div class="subscribe-copy">
+              <p class="section-kicker section-kicker--on-dark">Рассылка</p>
+              <h2 class="subscribe-title">Получайте дайджест первыми</h2>
+              <p class="subscribe-lead">Демо-форма: письма никуда не уходят — показываем только подтверждение в интерфейсе.</p>
+              <ul class="subscribe-reassure">
+                <li>Без спама</li>
+                <li>Раз в неделю</li>
+                <li>Только практические материалы</li>
+              </ul>
+            </div>
+            <div class="subscribe-form-wrap">
+              <form class="subscribe-form" id="digest-form" novalidate>
+                <label for="digest-email" class="visually-hidden">Email</label>
+                <input type="email" id="digest-email" name="email" class="subscribe-input" placeholder="you@company.com" autocomplete="email" required>
+                <button type="submit" class="btn btn--primary btn--lg subscribe-submit">Получать дайджест</button>
+              </form>
+              <div class="subscribe-success" id="subscribe-success" role="status" aria-live="polite" tabindex="-1" hidden>
+                <span class="subscribe-success-icon" aria-hidden="true"></span>
+                <div>
+                  <p class="subscribe-success-title">Вы в списке</p>
+                  <p class="subscribe-success-text">Спасибо! В демо-режиме письмо не отправляется — это заготовка под будущую рассылку.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-top">
+        <div class="footer-brand">
+          <span class="footer-logo-mark" aria-hidden="true"></span>
+          <div>
+            <span class="footer-name">AI Infrastructure Digest</span>
+            <p class="footer-tagline">Лаконичный обзор того, как AI встраивается в инфраструктуру, финансы и управление проектами.</p>
+          </div>
+        </div>
+        <div class="footer-nav">
+          <span class="footer-label">Навигация</span>
+          <div class="footer-links">
+            <a href="#values" class="footer-link">Ценность</a>
+            <a href="#materials" class="footer-link">Материалы</a>
+            <a href="#subscribe" class="footer-link">Подписка</a>
+          </div>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span class="footer-year">© 2026 AI Infrastructure Digest</span>
+        <span class="footer-note">Учебный лендинг на Flask · без БД и внешних API</span>
+      </div>
+    </div>
+  </footer>
+{% endblock %}

@@ -1,0 +1,60 @@
+{% extends "base.html" %}
+
+{% block title %}{{ material.title }} — AI Infrastructure Digest{% endblock %}
+
+{% block body %}
+  <header class="site-header site-header--compact">
+    <div class="container header-inner">
+      <a href="{{ url_for('index') }}" class="logo">
+        <span class="logo-mark" aria-hidden="true"></span>
+        <span class="logo-text">AI Infrastructure Digest</span>
+      </a>
+      <a href="{{ url_for('index') }}#materials" class="btn btn--ghost btn--sm">← К дайджесту</a>
+    </div>
+  </header>
+
+  <main class="material-page section">
+    <article class="container material-article">
+      <header class="material-header glass">
+        <p class="material-header-meta">
+          <span class="material-category">{{ material.category }}</span>
+          <span class="material-dot" aria-hidden="true">·</span>
+          <span class="material-level material-level--{{ material.level|lower }}">{{ material.level }}</span>
+          <span class="material-dot" aria-hidden="true">·</span>
+          <span class="material-time">{{ material.reading_time }}</span>
+        </p>
+        <h1 class="material-h1">{{ material.title }}</h1>
+      </header>
+
+      <div class="material-body glass">
+        <div class="material-content prose">
+          {{ material.content|safe }}
+        </div>
+
+        <section class="key-points">
+          <h2 class="key-points-title">Ключевые тезисы</h2>
+          <ol class="key-points-list">
+            {% for point in material.key_points %}
+              <li>{{ point }}</li>
+            {% endfor %}
+          </ol>
+        </section>
+
+        <aside class="takeaway glass">
+          <h2 class="takeaway-title">Практический вывод для IT-менеджера</h2>
+          <p class="takeaway-text">{{ material.manager_takeaway }}</p>
+        </aside>
+
+        <div class="material-actions">
+          <a href="{{ url_for('index') }}#materials" class="btn btn--primary">Назад к дайджесту</a>
+        </div>
+      </div>
+    </article>
+  </main>
+
+  <footer class="site-footer site-footer--minimal">
+    <div class="container footer-simple">
+      <span>© 2026 AI Infrastructure Digest</span>
+    </div>
+  </footer>
+{% endblock %}
